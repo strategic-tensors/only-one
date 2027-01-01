@@ -1,0 +1,8 @@
+# Before the ONE: how product defined things on its own.
+team: product
+terms:
+  customer:
+    definition: Anyone who ordered in the last 30 days.
+    rows: data/parties.csv
+    where:
+    - [last_order, '>=', '2026-11-01']

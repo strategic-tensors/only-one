@@ -1,0 +1,8 @@
+# Before the ONE: how finance defined things on its own.
+team: finance
+terms:
+  customer:
+    definition: Anyone who paid an invoice in the last 90 days.
+    rows: data/parties.csv
+    where:
+    - [last_paid, '>=', '2026-09-02']

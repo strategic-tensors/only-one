@@ -1,0 +1,53 @@
+# The ONE.
+# A dozen concepts that say what this business does. Everything else is a branch.
+# The example company is fictional: a coffee roaster that sells subscriptions.
+
+purpose: "We sell coffee subscriptions and deliver the orders."
+budget: 12          # the most concepts the core may hold; `one check` enforces it
+as_of: 2026-12-01   # the day the sample data was frozen
+
+concepts:
+  Party:
+    definition: "A person or organisation we deal with."
+    owner: steward
+    rows: data/parties.csv
+  Customer:
+    is_a: Party
+    definition: "A party with an active, paid subscription."
+    owner: steward
+    where:
+      - [status, "==", active]
+      - [plan, "!=", trial]
+  Supplier:
+    is_a: Party
+    definition: "A party we buy coffee from."
+    owner: operations-lead
+    where:
+      - [status, "==", supplier]
+  Product:
+    definition: "A coffee or piece of kit we sell."
+    owner: product-lead
+  Subscription:
+    definition: "A standing agreement to send a customer products on a schedule."
+    owner: revenue-lead
+  Order:
+    definition: "One shipment owed to a customer under a subscription."
+    owner: operations-lead
+  Delivery:
+    definition: "An order that has reached the customer."
+    owner: operations-lead
+  Invoice:
+    definition: "A request for payment for one period of a subscription."
+    owner: finance-lead
+  Payment:
+    definition: "Money received against an invoice."
+    owner: finance-lead
+  Refund:
+    definition: "Money returned to a customer against a payment."
+    owner: finance-lead
+  Revenue:
+    definition: "Payments less refunds, recognised in the period the coffee was delivered."
+    owner: finance-lead
+  Period:
+    definition: "A calendar month, the unit in which we count everything."
+    owner: finance-lead
