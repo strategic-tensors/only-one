@@ -1,8 +1,0 @@
-# Before the ONE: how marketing defined things on its own.
-team: marketing
-terms:
-  customer:
-    definition: Anyone on the mailing list.
-    rows: data/parties.csv
-    where:
-    - [newsletter, ==, 'yes']

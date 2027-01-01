@@ -1,8 +1,0 @@
-# Before the ONE: how support defined things on its own.
-team: support
-terms:
-  customer:
-    definition: Anyone who has raised a ticket.
-    rows: data/parties.csv
-    where:
-    - [tickets, '>', 0]
