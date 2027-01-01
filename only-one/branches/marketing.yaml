@@ -1,0 +1,18 @@
+branch: marketing
+owner: marketing-lead
+imports: one
+
+terms:
+  NewsletterReader:
+    is_a: Party
+    definition: "A party on the mailing list, whether or not they buy."
+    where:
+      - [newsletter, "==", "yes"]
+  ReachableCustomer:
+    is_a: Customer
+    definition: "A customer we are allowed to email."
+    where:
+      - [newsletter, "==", "yes"]
+  Campaign:
+    part_of: Period
+    definition: "A push to win or keep customers, run inside one period."

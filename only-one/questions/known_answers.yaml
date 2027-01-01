@@ -1,0 +1,15 @@
+# Questions with known answers. `one check` reruns them, so a branch cannot quietly
+# change what a shared word means. The ones that matter most cross two or more branches.
+questions:
+  - ask: "How many customers do we have?"
+    count: Customer
+    expect: 979
+  - ask: "Which customers are overdue and waiting on a ticket?"        # finance + support
+    all_of: [OverdueCustomer, CustomerWithOpenTicket]
+    expect: 21
+  - ask: "Which paying customers ordered this month and can be emailed?"   # finance + product + marketing
+    all_of: [PayingCustomer, EngagedCustomer, ReachableCustomer]
+    expect: 373
+  - ask: "How many annual customers are overdue?"                      # sales + finance
+    all_of: [AnnualCustomer, OverdueCustomer]
+    expect: 29

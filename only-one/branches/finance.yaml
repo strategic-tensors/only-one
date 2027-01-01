@@ -1,0 +1,21 @@
+branch: finance
+owner: finance-lead
+imports: one
+
+terms:
+  PayingCustomer:
+    is_a: Customer
+    definition: "A customer who has paid an invoice in the last 90 days."
+    where:
+      - [last_paid, ">=", "2026-09-02"]
+  OverdueCustomer:
+    is_a: Customer
+    definition: "A customer with no payment in the last 90 days."
+    where:
+      - [last_paid, "<", "2026-09-02"]
+  NetRevenue:
+    measures: Revenue
+    definition: "Revenue after refunds and payment fees."
+  DaysToPay:
+    measures: Invoice
+    definition: "Days between an invoice being sent and its payment arriving."
